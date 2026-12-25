@@ -63,40 +63,40 @@ public abstract class Card extends Group {
    public void update() {
       User dto = response.getBody();
 
-      switch (response.getStatusCode()) {
+      switch (response.getStatusCode().value()) {
 
-         case ACCEPTED:
+         case 202: // ACCEPTED
             decorate(dto.getName(), Color.GREEN, dto.getEating());
             log("Pupil " + dto.getName() + " is getting his meal");
             break;
 
-         case ALREADY_REPORTED:
+         case 208: // ALREADY_REPORTED
             decorate(dto.getName(), Color.RED, Spring.getStringProperty("card.message.alreadyHadDinner"));
             log("Pupil " + dto.getName() + " already had hist meal");
             break;
 
-         case FORBIDDEN:
+         case 403: // FORBIDDEN
             decorate(dto.getName(), Color.RED, Spring.getStringProperty("card.message.noPermission"));
             log("Pupil " + dto.getName() + " has no permission");
             break;
 
-         case NOT_FOUND:
+         case 404: // NOT_FOUND
             //TODO move to translations
             decorate("Nežinomas mokinys", Color.RED, "");
             log("Pupil not found: ");
             break;
 
-         case SERVICE_UNAVAILABLE:
+         case 503: // SERVICE_UNAVAILABLE
             log("Server not found");
             decorate("Serveris nerastas", Color.RED, "");
             break;
 
-         case MULTIPLE_CHOICES:
+         case 300: // MULTIPLE_CHOICES
             log("Eating time mismatch");
             decorate("Netinkamas laikas", Color.RED, "");
             break;
 
-         case INTERNAL_SERVER_ERROR:
+         case 500: // INTERNAL_SERVER_ERROR
             decorate("Serverio klaida", Color.RED, "");
             LOGGER.error("Server error");
             break;
