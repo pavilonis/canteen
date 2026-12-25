@@ -1,3 +1,23 @@
+# Canteen
+
+## Current build and deployment
+
+Use a standard JDK 25 and Maven 3.9.x. JavaFX is a Maven dependency; a JavaFX-bundled JRE is not required.
+Build on the deployment platform so Maven selects the correct JavaFX native libraries.
+
+```bash
+mvn clean verify
+java --enable-native-access=ALL-UNNAMED -jar target/canteen-1.5-SNAPSHOT.jar
+```
+
+The application expects a desktop/graphical session and a connected serial scanner configured in
+`app.properties` in the working directory. Retain the existing deployment and settings until the new
+package is tested on the actual device. A 64-bit OS and compatible Java 25/JavaFX runtime are required
+for the Raspberry Pi deployment; the older ARM32 setup below is historical and does not apply to
+the new build.
+
+## Historical installation (Java 11 / ARM32)
+
 ## Raspberry Pi installation
 
 Download **Raspberry Pi OS Lite** image and write/burn it to SD card   (in my case filename was _2021-05-07-raspios-buster-armhf-lite.img_)  

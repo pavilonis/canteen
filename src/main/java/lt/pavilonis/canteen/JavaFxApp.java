@@ -8,7 +8,7 @@ import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.paint.Color;
 import javafx.stage.Stage;
-import org.apache.commons.logging.LogFactory;
+import org.slf4j.LoggerFactory;
 
 import java.util.Collection;
 
@@ -22,7 +22,7 @@ public class JavaFxApp extends Application {
          addTestEventHandler(stage, controller);
          stage.show();
       } catch (Exception e) {
-         LogFactory.getLog(getClass()).error("Could not start JavaFX application", e);
+         LoggerFactory.getLogger(getClass()).error("Could not start JavaFX application", e);
       }
    }
 
